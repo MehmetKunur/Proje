@@ -117,7 +117,7 @@ export default function Chat() {
     // Send to AI
     sendMessageMutation.mutate({
       message: inputValue,
-      imageUrl: imagePreview,
+      imageUrl: imagePreview || undefined,
       imageKey: selectedImage?.name,
     });
   };

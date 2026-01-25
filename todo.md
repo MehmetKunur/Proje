@@ -64,6 +64,10 @@
 - [x] Cihaz analiz sayfası profesyonelleştirme
 - [x] Navigasyon ve layout iyileştirmesi
 
+## Bug Fixes
+- [x] Sohbet sayfası görüntü URL hatası düzeltme
+- [x] Chat prosedürü görüntü işleme düzeltme
+
 ## Optimizasyon ve Dağıtım
 - [x] Performans optimizasyonu (Vite + React 19)
 - [x] 102 tıbbi cihaz veritabanı (Monitoring, Imaging, Diagnostic, Therapeutic, Laboratory, Surgical)

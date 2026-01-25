@@ -119,7 +119,7 @@ export const appRouter = router({
       .input(
         z.object({
           message: z.string().min(1),
-          imageUrl: z.string().url().optional(),
+          imageUrl: z.string().optional(),
           imageKey: z.string().optional(),
         })
       )
