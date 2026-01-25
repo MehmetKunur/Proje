@@ -68,6 +68,7 @@
 - [x] Sohbet sayfası görüntü URL hatası düzeltme
 - [x] Chat prosedürü görüntü işleme düzeltme
 - [x] Analiz sayfası mutation state hatası düzeltme
+- [x] LLM response choices[0] hatası düzeltme (base64 data URL'i S3'e upload)
 
 ## Optimizasyon ve Dağıtım
 - [x] Performans optimizasyonu (Vite + React 19)

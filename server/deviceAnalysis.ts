@@ -119,6 +119,13 @@ Analyze the image carefully and identify the device. Respond in JSON format.`,
     });
 
     // Parse the LLM response
+    if (!response || !response.choices || response.choices.length === 0) {
+      return {
+        success: false,
+        error: "Failed to get response from AI",
+      };
+    }
+
     const content = response.choices[0]?.message.content;
     if (!content) {
       return {

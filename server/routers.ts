@@ -19,6 +19,7 @@ import {
   getUserChatHistory,
 } from "./db";
 import { handleChatMessage, searchRelatedDevices } from "./chatHandler";
+import { storagePut } from "./storage";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -37,11 +38,41 @@ export const appRouter = router({
   device: router({
     // Analyze uploaded device image
     analyze: protectedProcedure
-      .input(z.object({ imageUrl: z.string().url(), imageFileName: z.string() }))
+      .input(z.object({ imageUrl: z.string(), imageFileName: z.string() }))
       .mutation(async ({ input, ctx }) => {
-        // In production, you would download the image from imageUrl and process it
-        // For now, we'll use the URL directly for LLM analysis
-        const analysis = await analyzeDeviceImage(input.imageUrl);
+        let imageUrlForAnalysis = input.imageUrl;
+        
+        // If image is base64 data URL, upload to S3 first
+        if (input.imageUrl.startsWith('data:')) {
+          try {
+            const base64Data = input.imageUrl.split(',')[1];
+            if (!base64Data) {
+              throw new TRPCError({
+                code: "BAD_REQUEST",
+                message: "Invalid image data",
+              });
+            }
+            
+            const buffer = Buffer.from(base64Data, 'base64');
+            const mimeType = input.imageUrl.match(/data:([^;]+)/)?.[1] || 'image/jpeg';
+            
+            const { url } = await storagePut(
+              `device-analysis/${ctx.user.id}/${Date.now()}-${input.imageFileName}`,
+              buffer,
+              mimeType
+            );
+            
+            imageUrlForAnalysis = url;
+          } catch (error) {
+            console.error('[Device Analysis] Error uploading image to S3:', error);
+            throw new TRPCError({
+              code: "INTERNAL_SERVER_ERROR",
+              message: "Failed to upload image",
+            });
+          }
+        }
+        
+        const analysis = await analyzeDeviceImage(imageUrlForAnalysis);
 
         if (!analysis.success) {
           throw new TRPCError({
