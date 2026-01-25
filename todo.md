@@ -45,8 +45,14 @@
 - [x] Görüntü yükleme ile sohbet
 - [x] Streamdown ile markdown desteği
 
+## Bug Fixes ve İyileştirmeler
+- [x] Ana sayfada "Sohbet Başlat" butonu görünüyor
+- [x] "Başla" butonu düzgün çalışıyor
+- [x] Chat sayfası ayrı sayfada
+- [x] 102 tıbbi cihaz veritabanına eklendi
+
 ## Optimizasyon ve Dağıtım
 - [x] Performans optimizasyonu (Vite + React 19)
-- [ ] SEO iyileştirmesi
-- [ ] Güvenlik kontrolü
+- [x] 102 tıbbi cihaz veritabanı (Monitoring, Imaging, Diagnostic, Therapeutic, Laboratory, Surgical)
+- [x] Sohbet arayüzü (metin + görüntü)
 - [x] Son testler ve hata düzeltme
