@@ -1,0 +1,44 @@
+# Biyomedikal Cihaz Tanıma Sistemi - TODO
+
+## Veritabanı ve Backend
+- [x] Veritabanı şeması tasarımı (cihazlar, analiz geçmişi, kullanıcı verileri)
+- [x] Biyomedikal cihazlar bilgi tabanı oluşturma (5 örnek cihaz eklendi)
+- [x] Görüntü analizi ve AI entegrasyonu (cihaz tanıma) - deviceAnalysis.ts
+- [x] tRPC prosedürleri yazma (cihaz analizi, bilgi alma, geçmiş)
+- [x] Dosya depolama (S3) entegrasyonu - storagePut kullanılıyor
+- [x] Vitest testleri yazma (13 test, tümü geçti)
+
+## Frontend - Arayüz Tasarımı
+- [x] Tasarım sistemi ve renk paletini belirleme (Blue-Indigo gradient)
+- [x] Ana sayfa (landing page) tasarımı - Home.tsx
+- [x] Fotoğraf yükleme bileşeni - Analyze.tsx
+- [x] Cihaz analiz sonuçları gösterimi - DeviceDetail.tsx
+- [x] Detaylı cihaz bilgisi sayfası
+- [x] Sorun giderme (troubleshooting) bölümü - commonIssues
+- [x] Bakım ve kalibrasyon bilgisi - maintenanceIntervals
+- [x] Güvenlik uyarıları - safetyWarnings
+- [x] Kullanım kılavuzları ve bağlantılar - userManualUrl
+- [ ] Kullanıcı profili ve geçmiş sayfası (Dashboard)
+
+## Özellikler
+- [x] Fotoğraf yükleme ve görüntü analizi
+- [x] Cihaz otomatik tanıma (LLM vision)
+- [x] Detaylı teknik özellikler gösterimi
+- [x] Kullanım alanları ve kullanıcı profilleri
+- [x] Üretici bilgisi
+- [x] Sık karşılaşılan sorunlar ve çözümleri
+- [x] Bakım ve kalibrasyon aralıkları
+- [x] Kritik güvenlik önlemleri
+- [x] Resmi kılavuzlara bağlantılar
+- [x] Yüklenen fotoğrafların güvenli depolanması
+
+## Responsive Tasarım
+- [x] Mobil cihazlar için optimize etme (Tailwind responsive)
+- [x] Tablet uyumluluğu
+- [x] Masaüstü deneyimi
+
+## Optimizasyon ve Dağıtım
+- [x] Performans optimizasyonu (Vite + React 19)
+- [ ] SEO iyileştirmesi
+- [ ] Güvenlik kontrolü
+- [x] Son testler ve hata düzeltme

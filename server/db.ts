@@ -1,7 +1,9 @@
-import { eq } from "drizzle-orm";
+import { eq, or, like, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, devices, analysisHistory, savedDevices } from "../drizzle/schema";
 import { ENV } from './_core/env';
+
+// Remove duplicate import at the end of file if it exists
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -89,4 +91,120 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Device queries
+export async function getDeviceByModelNumber(modelNumber: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db
+    .select()
+    .from(devices)
+    .where(eq(devices.modelNumber, modelNumber))
+    .limit(1);
+
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function searchDevices(query: string) {
+  const db = await getDb();
+  if (!db) return [];
+
+  // Search in device name, model number, and category
+  const result = await db
+    .select()
+    .from(devices)
+    .where(
+      or(
+        like(devices.name, `%${query}%`),
+        like(devices.modelNumber, `%${query}%`),
+        like(devices.category, `%${query}%`),
+        like(devices.manufacturer, `%${query}%`)
+      )
+    )
+    .limit(20);
+
+  return result;
+}
+
+export async function getAllDevices(limit = 50, offset = 0) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(devices).limit(limit).offset(offset);
+}
+
+export async function getDeviceById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(devices).where(eq(devices.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Analysis history queries
+export async function saveAnalysisHistory(
+  userId: number,
+  uploadedImageUrl: string,
+  uploadedImageKey: string,
+  detectedDeviceName: string | null,
+  detectionConfidence: number | null,
+  deviceId: number | null,
+  analysisDetails: string | null
+) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.insert(analysisHistory).values({
+    userId,
+    uploadedImageUrl,
+    uploadedImageKey,
+    detectedDeviceName,
+    detectionConfidence,
+    deviceId,
+    analysisDetails,
+  });
+
+  return result;
+}
+
+export async function getUserAnalysisHistory(userId: number, limit = 20) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db
+    .select()
+    .from(analysisHistory)
+    .where(eq(analysisHistory.userId, userId))
+    .orderBy(desc(analysisHistory.createdAt))
+    .limit(limit);
+}
+
+// Saved devices queries
+export async function saveDeviceForUser(userId: number, deviceId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  return await db.insert(savedDevices).values({ userId, deviceId });
+}
+
+export async function getUserSavedDevices(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db
+    .select()
+    .from(savedDevices)
+    .where(eq(savedDevices.userId, userId))
+    .orderBy(desc(savedDevices.savedAt));
+}
+
+export async function removeSavedDevice(userId: number, deviceId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  return await db
+    .delete(savedDevices)
+    .where(and(eq(savedDevices.userId, userId), eq(savedDevices.deviceId, deviceId)));
+}
+
+

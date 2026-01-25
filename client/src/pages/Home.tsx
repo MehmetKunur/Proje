@@ -1,31 +1,150 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Upload, Search, History, Bookmark, Shield, Wrench, BookOpen, Zap } from "lucide-react";
 import { getLoginUrl } from "@/const";
-import { Streamdown } from 'streamdown';
+import { Link } from "wouter";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
-
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const { user, isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+              <Zap className="w-6 h-6 text-white" />
+            </div>
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              BioDevice AI
+            </h1>
+          </div>
+          <div className="flex items-center gap-4">
+            {isAuthenticated ? (
+              <>
+                <span className="text-sm text-gray-600">Hoş geldiniz, {user?.name}</span>
+                <Link href="/dashboard">
+                  <Button variant="outline" size="sm">Dashboard</Button>
+                </Link>
+              </>
+            ) : (
+              <a href={getLoginUrl()}>
+                <Button size="sm">Giriş Yap</Button>
+              </a>
+            )}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
+            Biyomedikal Cihazları Tanı ve Öğren
+          </h2>
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Yapay zeka destekli görüntü analizi ile biyomedikal cihazları anında tanıyın. Detaylı teknik özellikler, kullanım alanları ve güvenlik bilgilerine erişin.
+          </p>
+          {isAuthenticated ? (
+            <Link href="/analyze">
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
+                <Upload className="w-5 h-5 mr-2" />
+                Cihaz Fotoğrafı Yükle
+              </Button>
+            </Link>
+          ) : (
+            <a href={getLoginUrl()}>
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
+                <Upload className="w-5 h-5 mr-2" />
+                Başla
+              </Button>
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h3 className="text-3xl font-bold text-center mb-12 text-gray-900">Özellikler</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+            <CardHeader>
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                <Upload className="w-6 h-6 text-blue-600" />
+              </div>
+              <CardTitle className="text-lg">Görüntü Analizi</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">Cihaz fotoğrafını yükleyin, AI otomatik olarak tanısın.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+            <CardHeader>
+              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                <BookOpen className="w-6 h-6 text-indigo-600" />
+              </div>
+              <CardTitle className="text-lg">Detaylı Bilgi</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">Teknik özellikler, kullanım alanları ve üretici bilgisi.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+            <CardHeader>
+              <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                <Wrench className="w-6 h-6 text-amber-600" />
+              </div>
+              <CardTitle className="text-lg">Sorun Giderme</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">Sık karşılaşılan sorunlar ve çözüm yolları.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+            <CardHeader>
+              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                <Shield className="w-6 h-6 text-red-600" />
+              </div>
+              <CardTitle className="text-lg">Güvenlik</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">Kritik güvenlik önlemleri ve uyarıları.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl text-white text-center">
+        <h3 className="text-3xl font-bold mb-4">Hemen Başlayın</h3>
+        <p className="text-lg mb-8 opacity-90">Biyomedikal cihazları tanıyın ve kapsamlı bilgi edinin.</p>
+        {isAuthenticated ? (
+          <Link href="/analyze">
+            <Button size="lg" variant="secondary">
+              <Upload className="w-5 h-5 mr-2" />
+              Cihaz Analiz Et
+            </Button>
+          </Link>
+        ) : (
+          <a href={getLoginUrl()}>
+            <Button size="lg" variant="secondary">
+              Giriş Yap
+            </Button>
+          </a>
+        )}
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-400 mt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <p className="text-center">&copy; 2026 BioDevice AI. Tüm hakları saklıdır.</p>
+        </div>
+      </footer>
     </div>
   );
 }
