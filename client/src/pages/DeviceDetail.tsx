@@ -245,7 +245,11 @@ export default function DeviceDetail() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-foreground leading-relaxed whitespace-pre-wrap">{device.maintenanceIntervals}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-wrap">
+                {typeof device.maintenanceIntervals === 'object' 
+                  ? JSON.stringify(device.maintenanceIntervals, null, 2) 
+                  : device.maintenanceIntervals}
+              </p>
             </CardContent>
           </Card>
         )}
@@ -260,7 +264,11 @@ export default function DeviceDetail() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-foreground leading-relaxed whitespace-pre-wrap">{device.safetyWarnings}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-wrap">
+                {typeof device.safetyWarnings === 'object' 
+                  ? JSON.stringify(device.safetyWarnings, null, 2) 
+                  : device.safetyWarnings}
+              </p>
             </CardContent>
           </Card>
         )}
