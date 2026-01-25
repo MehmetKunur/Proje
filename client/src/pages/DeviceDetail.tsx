@@ -151,12 +151,19 @@ export default function DeviceDetail() {
 
         {/* Description */}
         {device.description && (
-          <Card className="mb-8">
+          <Card className="mb-8 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-primary/5">
             <CardHeader>
-              <CardTitle>Açıklama</CardTitle>
+              <CardTitle className="flex items-center gap-2 text-primary">
+                <div className="w-6 h-6 bg-primary/20 rounded-lg flex items-center justify-center">
+                  <Zap className="w-4 h-4 text-primary" />
+                </div>
+                Açıklama
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-700 leading-relaxed">{device.description}</p>
+              <div className="bg-card/50 border border-primary/10 rounded-lg p-6">
+                <p className="text-foreground leading-relaxed whitespace-pre-wrap">{device.description}</p>
+              </div>
             </CardContent>
           </Card>
         )}
