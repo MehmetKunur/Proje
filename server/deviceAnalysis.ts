@@ -75,47 +75,7 @@ Analyze the image carefully and identify the device. Respond in JSON format.`,
           ],
         },
       ],
-      response_format: {
-        type: "json_schema",
-        json_schema: {
-          name: "device_analysis",
-          strict: true,
-          schema: {
-            type: "object",
-            properties: {
-              deviceName: {
-                type: "string",
-                description: "Name of the detected device",
-              },
-              modelNumber: {
-                type: ["string", "null"],
-                description: "Model number if visible",
-              },
-              confidence: {
-                type: "integer",
-                description: "Confidence level 0-100",
-                minimum: 0,
-                maximum: 100,
-              },
-              category: {
-                type: "string",
-                description: "Device category",
-              },
-              description: {
-                type: "string",
-                description: "Analysis description",
-              },
-            },
-            required: [
-              "deviceName",
-              "confidence",
-              "category",
-              "description",
-            ],
-            additionalProperties: false,
-          },
-        },
-      },
+
     });
 
     // Parse the LLM response
@@ -173,9 +133,11 @@ Analyze the image carefully and identify the device. Respond in JSON format.`,
     };
   } catch (error) {
     console.error("[Device Analysis] Error analyzing image:", error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("[Device Analysis] Full error details:", JSON.stringify(error, null, 2));
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Unknown error",
+      error: `Failed to analyze image: ${errorMessage}`,
     };
   }
 }
