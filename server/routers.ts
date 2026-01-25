@@ -84,7 +84,7 @@ export const appRouter = router({
         // Save analysis to history
         await saveAnalysisHistory(
           ctx.user.id,
-          input.imageUrl,
+          imageUrlForAnalysis,
           input.imageFileName,
           analysis.result?.detectedDeviceName || null,
           analysis.result?.confidence || null,

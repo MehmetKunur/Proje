@@ -94,7 +94,17 @@ Analyze the image carefully and identify the device. Respond in JSON format.`,
       };
     }
 
-    const contentString = typeof content === 'string' ? content : JSON.stringify(content);
+    let contentString = typeof content === 'string' ? content : JSON.stringify(content);
+    
+    // Remove markdown code blocks and extract JSON
+    contentString = contentString.replace(/```json/g, '').replace(/```/g, '').trim();
+    
+    // Extract JSON object from the response
+    const jsonMatch = contentString.match(/{[\s\S]*}/);
+    if (jsonMatch) {
+      contentString = jsonMatch[0];
+    }
+    
     const analysisData = JSON.parse(contentString);
 
     // Try to find matching device in database
