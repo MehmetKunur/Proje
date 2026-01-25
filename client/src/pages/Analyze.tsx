@@ -155,16 +155,16 @@ export default function Analyze() {
               setPreview("");
               setUploadedImageUrl("");
             }}
-            disabled={analyzeMutation.isPending}
+            disabled={analyzeMutation.status === 'pending'}
           >
             Temizle
           </Button>
           <Button
             onClick={handleUpload}
-            disabled={!selectedFile || analyzeMutation.isPending}
+            disabled={!selectedFile || analyzeMutation.status === 'pending'}
             className="bg-primary hover:bg-primary/90"
           >
-            {analyzeMutation.isPending ? (
+            {analyzeMutation.status === 'pending' ? (
               <>
                 <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                 Analiz Ediliyor...

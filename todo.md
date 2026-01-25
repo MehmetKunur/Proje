@@ -67,6 +67,7 @@
 ## Bug Fixes
 - [x] Sohbet sayfası görüntü URL hatası düzeltme
 - [x] Chat prosedürü görüntü işleme düzeltme
+- [x] Analiz sayfası mutation state hatası düzeltme
 
 ## Optimizasyon ve Dağıtım
 - [x] Performans optimizasyonu (Vite + React 19)
