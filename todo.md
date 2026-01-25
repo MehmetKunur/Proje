@@ -37,6 +37,14 @@
 - [x] Tablet uyumluluğu
 - [x] Masaüstü deneyimi
 
+## Sohbet Arayüzü ve Metin Sorgulaması (Yeni)
+- [x] Konuşma geçmişi tablosu oluşturma
+- [x] Sohbet prosedürü yazma (metin + opsiyonel görüntü)
+- [x] Chat.tsx sayfası geliştirme
+- [x] Mesaj gösterimi ve geçmişi
+- [x] Görüntü yükleme ile sohbet
+- [x] Streamdown ile markdown desteği
+
 ## Optimizasyon ve Dağıtım
 - [x] Performans optimizasyonu (Vite + React 19)
 - [ ] SEO iyileştirmesi

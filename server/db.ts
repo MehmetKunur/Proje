@@ -1,6 +1,6 @@
 import { eq, or, like, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, devices, analysisHistory, savedDevices } from "../drizzle/schema";
+import { InsertUser, users, devices, analysisHistory, savedDevices, chatMessages } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // Remove duplicate import at the end of file if it exists
@@ -208,3 +208,38 @@ export async function removeSavedDevice(userId: number, deviceId: number) {
 }
 
 
+// Chat message queries
+export async function saveChatMessage(
+  userId: number,
+  userMessage: string,
+  aiResponse: string,
+  imageUrl?: string,
+  imageKey?: string,
+  deviceContext?: string,
+  topicContext?: string
+) {
+  const db = await getDb();
+  if (!db) return null;
+
+  return await db.insert(chatMessages).values({
+    userId,
+    userMessage,
+    aiResponse,
+    imageUrl,
+    imageKey,
+    deviceContext,
+    topicContext,
+  });
+}
+
+export async function getUserChatHistory(userId: number, limit = 50) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db
+    .select()
+    .from(chatMessages)
+    .where(eq(chatMessages.userId, userId))
+    .orderBy(desc(chatMessages.createdAt))
+    .limit(limit);
+}

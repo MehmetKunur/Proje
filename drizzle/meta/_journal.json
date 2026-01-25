@@ -15,6 +15,13 @@
       "when": 1769369389894,
       "tag": "0001_strange_maelstrom",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1769369975207,
+      "tag": "0002_grey_thena",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Upload, Search, History, Bookmark, Shield, Wrench, BookOpen, Zap } from "lucide-react";
+import { Upload, Search, History, Bookmark, Shield, Wrench, BookOpen, Zap, MessageCircle } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
 
@@ -25,8 +25,11 @@ export default function Home() {
             {isAuthenticated ? (
               <>
                 <span className="text-sm text-gray-600">Hoş geldiniz, {user?.name}</span>
-                <Link href="/dashboard">
-                  <Button variant="outline" size="sm">Dashboard</Button>
+                <Link href="/chat">
+                  <Button variant="outline" size="sm">Sohbet</Button>
+                </Link>
+                <Link href="/analyze">
+                  <Button variant="outline" size="sm">Analiz</Button>
                 </Link>
               </>
             ) : (
@@ -45,15 +48,23 @@ export default function Home() {
             Biyomedikal Cihazları Tanı ve Öğren
           </h2>
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Yapay zeka destekli görüntü analizi ile biyomedikal cihazları anında tanıyın. Detaylı teknik özellikler, kullanım alanları ve güvenlik bilgilerine erişin.
+            Yapay zeka destekli görüntü analizi ve sohbet ile biyomedikal cihazları anında tanıyın. Detaylı teknik özellikler, kullanım alanları ve güvenlik bilgilerine erişin.
           </p>
           {isAuthenticated ? (
-            <Link href="/analyze">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
-                <Upload className="w-5 h-5 mr-2" />
-                Cihaz Fotoğrafı Yükle
-              </Button>
-            </Link>
+            <div className="flex gap-4 justify-center flex-wrap">
+              <Link href="/chat">
+                <Button size="lg" variant="outline">
+                  <MessageCircle className="w-5 h-5 mr-2" />
+                  Sohbet Başlat
+                </Button>
+              </Link>
+              <Link href="/analyze">
+                <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
+                  <Upload className="w-5 h-5 mr-2" />
+                  Cihaz Analiz Et
+                </Button>
+              </Link>
+            </div>
           ) : (
             <a href={getLoginUrl()}>
               <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
@@ -72,24 +83,24 @@ export default function Home() {
           <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader>
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <Upload className="w-6 h-6 text-blue-600" />
+                <MessageCircle className="w-6 h-6 text-blue-600" />
               </div>
-              <CardTitle className="text-lg">Görüntü Analizi</CardTitle>
+              <CardTitle className="text-lg">Sohbet Asistanı</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">Cihaz fotoğrafını yükleyin, AI otomatik olarak tanısın.</p>
+              <p className="text-gray-600">Metin ile sorular sorun, AI ile interaktif konuşma yapın.</p>
             </CardContent>
           </Card>
 
           <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader>
               <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                <BookOpen className="w-6 h-6 text-indigo-600" />
+                <Upload className="w-6 h-6 text-indigo-600" />
               </div>
-              <CardTitle className="text-lg">Detaylı Bilgi</CardTitle>
+              <CardTitle className="text-lg">Görüntü Analizi</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">Teknik özellikler, kullanım alanları ve üretici bilgisi.</p>
+              <p className="text-gray-600">Cihaz fotoğrafını yükleyin, AI otomatik olarak tanısın.</p>
             </CardContent>
           </Card>
 
@@ -124,10 +135,10 @@ export default function Home() {
         <h3 className="text-3xl font-bold mb-4">Hemen Başlayın</h3>
         <p className="text-lg mb-8 opacity-90">Biyomedikal cihazları tanıyın ve kapsamlı bilgi edinin.</p>
         {isAuthenticated ? (
-          <Link href="/analyze">
+          <Link href="/chat">
             <Button size="lg" variant="secondary">
-              <Upload className="w-5 h-5 mr-2" />
-              Cihaz Analiz Et
+              <MessageCircle className="w-5 h-5 mr-2" />
+              Sohbet Başlat
             </Button>
           </Link>
         ) : (

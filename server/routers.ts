@@ -15,7 +15,10 @@ import {
   getUserSavedDevices,
   removeSavedDevice,
   saveAnalysisHistory,
+  saveChatMessage,
+  getUserChatHistory,
 } from "./db";
+import { handleChatMessage, searchRelatedDevices } from "./chatHandler";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -108,6 +111,58 @@ export const appRouter = router({
       .mutation(async ({ input, ctx }) => {
         await removeSavedDevice(ctx.user.id, input.deviceId);
         return { success: true };
+      }),
+  }),
+
+  chat: router({
+    sendMessage: protectedProcedure
+      .input(
+        z.object({
+          message: z.string().min(1),
+          imageUrl: z.string().url().optional(),
+          imageKey: z.string().optional(),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        const chatResponse = await handleChatMessage(
+          input.message,
+          input.imageUrl
+        );
+
+        if (!chatResponse.success) {
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: chatResponse.error || "Failed to process message",
+          });
+        }
+
+        await saveChatMessage(
+          ctx.user.id,
+          input.message,
+          chatResponse.response || "",
+          input.imageUrl,
+          input.imageKey,
+          chatResponse.deviceContext,
+          chatResponse.topicContext
+        );
+
+        return {
+          response: chatResponse.response,
+          deviceContext: chatResponse.deviceContext,
+          topicContext: chatResponse.topicContext,
+        };
+      }),
+
+    getHistory: protectedProcedure
+      .input(z.object({ limit: z.number().default(50) }))
+      .query(async ({ input, ctx }) => {
+        return await getUserChatHistory(ctx.user.id, input.limit);
+      }),
+
+    searchDevices: publicProcedure
+      .input(z.object({ query: z.string().min(1) }))
+      .query(async ({ input }) => {
+        return await searchRelatedDevices(input.query);
       }),
   }),
 });

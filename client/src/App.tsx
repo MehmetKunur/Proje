@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Analyze from "./pages/Analyze";
 import DeviceDetail from "./pages/DeviceDetail";
+import Chat from "./pages/Chat";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -14,6 +15,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/analyze" component={Analyze} />
+      <Route path="/chat" component={Chat} />
       <Route path="/device-result/:deviceId" component={DeviceDetail} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}

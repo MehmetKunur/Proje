@@ -98,3 +98,19 @@ export const savedDevices = mysqlTable('savedDevices', {
 
 export type SavedDevice = typeof savedDevices.$inferSelect;
 export type InsertSavedDevice = typeof savedDevices.$inferInsert;
+
+// Chat conversation history
+export const chatMessages = mysqlTable('chatMessages', {
+  id: int('id').autoincrement().primaryKey(),
+  userId: int('userId').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  userMessage: text('userMessage').notNull(),
+  aiResponse: text('aiResponse').notNull(),
+  imageUrl: varchar('imageUrl', { length: 500 }),
+  imageKey: varchar('imageKey', { length: 255 }),
+  deviceContext: varchar('deviceContext', { length: 255 }),
+  topicContext: varchar('topicContext', { length: 255 }),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+});
+
+export type ChatMessage = typeof chatMessages.$inferSelect;
+export type InsertChatMessage = typeof chatMessages.$inferInsert;
