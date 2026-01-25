@@ -51,6 +51,19 @@
 - [x] Chat sayfası ayrı sayfada
 - [x] 102 tıbbi cihaz veritabanına eklendi
 
+## Görsel Tanımlama İyileştirmesi
+- [x] Veritabanına visualDescription alanı ekleme
+- [x] MRI cihazına görsel özellikleri ekleme
+- [x] AI prompt'unu görsel tanımlamaya optimize etme
+- [x] Image URL desteği ile LLM vision kullanımı
+
+## Profesyonel Koyu Tema Tasarım
+- [x] Global CSS ve tema ayarları (ChatGPT/Gemini stili)
+- [x] Ana sayfa yeniden tasarlanması
+- [x] Sohbet arayüzü (ChatGPT stili)
+- [x] Cihaz analiz sayfası profesyonelleştirme
+- [x] Navigasyon ve layout iyileştirmesi
+
 ## Optimizasyon ve Dağıtım
 - [x] Performans optimizasyonu (Vite + React 19)
 - [x] 102 tıbbi cihaz veritabanı (Monitoring, Imaging, Diagnostic, Therapeutic, Laboratory, Surgical)

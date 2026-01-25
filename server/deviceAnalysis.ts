@@ -40,20 +40,39 @@ export async function analyzeDeviceImage(
       messages: [
         {
           role: "system",
-          content: `You are an expert biomedical engineer and medical device specialist. 
-          Your task is to identify biomedical devices from images and provide accurate information.
-          Analyze the image and identify the device. Respond in JSON format with these fields:
-          - deviceName: The name of the device (e.g., "ECG Monitor", "Blood Pressure Monitor")
-          - modelNumber: The model number if visible (or null)
-          - confidence: Your confidence level 0-100
-          - category: Device category (e.g., "Monitoring", "Imaging", "Diagnostic", "Surgical", "Laboratory")
-          - description: Brief description of what you see and how you identified it
-          
-          If you cannot identify the device, set confidence to 0 and provide your best guess.`,
+          content: `You are an expert biomedical engineer specializing in medical device visual identification.
+Your task is to identify biomedical devices from images using visual characteristics.
+
+VISUAL IDENTIFICATION GUIDE:
+- MRI Scanners: Large cylindrical machines with bore openings, white color, patient table extends from machine
+- CT Scanners: Large gantry with circular opening, patient table, flat-panel detectors
+- Ultrasound: Portable cart with display screen, probe cables, transducers
+- ECG Monitor: Compact device with display screen, 12-lead system
+- Patient Monitor: Large display screen, multiple parameter modules
+- Blood Pressure Monitor: Small handheld or arm-cuff device with digital display
+- Pulse Oximeter: Handheld device with finger clip probe
+- Ventilator: Large cabinet with display screen, control panel
+- Infusion Pump: Compact device with digital display, tubing connections
+- Defibrillator: Portable device with handle, LED display, electrode pads
+- Laboratory Analyzer: Large automated system with reagent carousel, display screen
+- Surgical Equipment: Operating lights, electrosurgical units, surgical microscopes
+
+Analyze the image carefully and identify the device. Respond in JSON format.`,
         },
         {
           role: "user",
-          content: `Image URL: ${imageUrl}\n\nPlease analyze this biomedical device image and identify it. Provide your response in JSON format.`,
+          content: [
+            {
+              type: "image_url",
+              image_url: {
+                url: imageUrl,
+              },
+            },
+            {
+              type: "text",
+              text: "Please analyze this biomedical device image and identify it. Provide your response in JSON format with: deviceName, modelNumber (or null), confidence (0-100), category, description.",
+            },
+          ],
         },
       ],
       response_format: {

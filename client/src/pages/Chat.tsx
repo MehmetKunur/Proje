@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Send, Upload, X, Loader2, Zap, Image as ImageIcon } from "lucide-react";
+import { Send, Upload, X, Loader2, Zap, Image as ImageIcon, ArrowLeft } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { toast } from "sonner";
@@ -143,18 +143,21 @@ export default function Chat() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+      <nav className="sticky top-0 z-50 bg-card/80 backdrop-blur-md border-b border-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/">
-            <div className="flex items-center gap-2 cursor-pointer">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
-                <Zap className="w-6 h-6 text-white" />
+            <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
+              <Button variant="ghost" size="icon" className="h-10 w-10">
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                  <Zap className="w-5 h-5 text-white" />
+                </div>
+                <h1 className="text-lg font-bold text-primary">BioDevice AI</h1>
               </div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                BioDevice AI
-              </h1>
             </div>
           </Link>
         </div>
@@ -166,24 +169,20 @@ export default function Chat() {
         <div className="flex-1 overflow-y-auto mb-6 space-y-4">
           {messages.length === 0 ? (
             <div className="flex items-center justify-center h-full">
-              <Card className="border-0 shadow-lg text-center">
-                <CardContent className="pt-12 pb-12">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Zap className="w-8 h-8 text-blue-600" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                    Hoş Geldiniz!
-                  </h2>
-                  <p className="text-gray-600 mb-4">
-                    Biyomedikal cihazları hakkında sorularınızı sorun. Fotoğraf yükleyerek de cihazları tanıtabilirsiniz.
-                  </p>
-                  <div className="text-sm text-gray-500 space-y-2">
-                    <p>✓ Metin ile sorular sorun</p>
-                    <p>✓ Fotoğraf yükleyerek cihazları tanıyın</p>
-                    <p>✓ Teknik bilgi ve güvenlik uyarıları alın</p>
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Zap className="w-8 h-8 text-primary" />
+                </div>
+                <h2 className="text-2xl font-bold mb-2">Sohbete Başlayın</h2>
+                <p className="text-muted-foreground mb-4 max-w-sm">
+                  Biyomedikal cihazları hakkında sorularınızı sorun. Fotoğraf yükleyerek de cihazları tanıtabilirsiniz.
+                </p>
+                <div className="text-sm text-muted-foreground space-y-2">
+                  <p>✓ Metin ile sorular sorun</p>
+                  <p>✓ Fotoğraf yükleyerek cihazları tanıyın</p>
+                  <p>✓ Teknik bilgi ve güvenlik uyarıları alın</p>
+                </div>
+              </div>
             </div>
           ) : (
             messages.map((message) => (
@@ -196,9 +195,9 @@ export default function Chat() {
                 <div
                   className={`max-w-2xl ${
                     message.type === "user"
-                      ? "bg-blue-600 text-white rounded-lg rounded-tr-none"
-                      : "bg-gray-100 text-gray-900 rounded-lg rounded-tl-none"
-                  } p-4 shadow-md`}
+                      ? "bg-primary text-white rounded-lg rounded-br-none"
+                      : "bg-card text-foreground border border-border rounded-lg rounded-bl-none"
+                  } p-4`}
                 >
                   {message.imageUrl && (
                     <img
@@ -207,7 +206,7 @@ export default function Chat() {
                       className="max-h-48 rounded-lg mb-2"
                     />
                   )}
-                  <div className={message.type === "ai" ? "prose prose-sm max-w-none" : ""}>
+                  <div>
                     {message.type === "ai" ? (
                       <Streamdown>{message.content}</Streamdown>
                     ) : (
@@ -232,14 +231,14 @@ export default function Chat() {
             <img
               src={imagePreview}
               alt="Preview"
-              className="max-h-32 rounded-lg border-2 border-blue-300"
+              className="max-h-32 rounded-lg border-2 border-primary"
             />
             <button
               onClick={() => {
                 setSelectedImage(null);
                 setImagePreview("");
               }}
-              className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+              className="absolute -top-2 -right-2 bg-destructive text-white rounded-full p-1 hover:bg-destructive/90"
             >
               <X className="w-4 h-4" />
             </button>
@@ -247,7 +246,7 @@ export default function Chat() {
         )}
 
         {/* Input Area */}
-        <Card className="border-0 shadow-lg">
+        <Card className="border-border bg-card">
           <CardContent className="p-4">
             <div
               onDragOver={handleDragOver}
@@ -266,7 +265,7 @@ export default function Chat() {
                   }}
                   placeholder="Biyomedikal cihazları hakkında soru sorun..."
                   disabled={isLoading}
-                  className="flex-1"
+                  className="flex-1 bg-input border-border"
                 />
                 <Button
                   onClick={() => fileInputRef.current?.click()}
@@ -280,7 +279,7 @@ export default function Chat() {
                 <Button
                   onClick={handleSendMessage}
                   disabled={isLoading || (!inputValue.trim() && !selectedImage)}
-                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+                  className="bg-primary hover:bg-primary/90"
                 >
                   {isLoading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
@@ -289,7 +288,7 @@ export default function Chat() {
                   )}
                 </Button>
               </div>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 Shift + Enter ile yeni satır, Enter ile gönder
               </p>
             </div>

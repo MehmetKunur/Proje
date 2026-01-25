@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE devices SET visualDescription = 'Large cylindrical MRI scanner with 70cm bore opening, white color, patient table extends from machine, 3 Tesla field strength, Philips branding' WHERE modelNumber = 'MAG-3T';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4JfH9Y3ZVq5DM9N.202273630f84 --database CLBcy8i5so9zhJ899eatiZ --execute UPDATE devices SET visualDescription = 'Large cylindrical MRI scanner with 70cm bore opening, white color, patient table extends from machine, 3 Tesla field strength, Philips branding' WHERE modelNumber = 'MAG-3T';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1551
+}

@@ -37,6 +37,7 @@ export const devices = mysqlTable('devices', {
   
   // Technical specifications
   description: text('description'), // General description
+  visualDescription: text('visualDescription'), // Visual features for image recognition (color, shape, size, distinctive features)
   technicalSpecs: text('technicalSpecs'), // JSON string with detailed specs
   
   // Usage information
